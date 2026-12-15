@@ -1,0 +1,54 @@
+name: pulcro
+description: Revisa que los mensajes de commit de un PR o push sigan el formato tipo(ámbito) en español.
+author: Víctor Barrera
+branding:
+  icon: check-circle
+  color: green
+
+inputs:
+  rango:
+    description: Rango de commits a revisar, como "origin/develop..HEAD". Si lo dejas vacío, usa los commits del PR o del push.
+    required: false
+    default: ''
+  config:
+    description: Ruta del archivo de configuración. Por defecto busca .pulcro.json.
+    required: false
+    default: ''
+  estricto:
+    description: Si es "true", las advertencias también hacen fallar el paso.
+    required: false
+    default: 'false'
+
+runs:
+  using: composite
+  steps:
+    - name: Revisar mensajes de commit
+      shell: bash
+      env:
+        RANGO: ${{ inputs.rango }}
+        CONFIG: ${{ inputs.config }}
+        ESTRICTO: ${{ inputs.estricto }}
+        EVENTO: ${{ github.event_name }}
+        BASE_PR: ${{ github.event.pull_request.base.sha }}
+        CABEZA_PR: ${{ github.event.pull_request.head.sha }}
+        ANTES: ${{ github.event.before }}
+        SHA: ${{ github.sha }}
+      run: |
+        if [ -z "$RANGO" ]; then
+          if [ -n "$BASE_PR" ]; then
+            RANGO="$BASE_PR..$CABEZA_PR"
+          elif [ -n "$ANTES" ] && ! printf '%s' "$ANTES" | grep -qE '^0+$'; then
+            RANGO="$ANTES..$SHA"
+          else
+            RANGO="$SHA~1..$SHA"
+          fi
+        fi
+        if ! git cat-file -e "${RANGO%%..*}^{commit}" 2>/dev/null; then
+          echo "::error title=pulcro::No encuentro el commit ${RANGO%%..*}. Usa actions/checkout con fetch-depth: 0."
+          exit 2
+        fi
+        ARGS=(rango "$RANGO" --formato github)
+        [ -n "$CONFIG" ] && ARGS+=(--config "$CONFIG")
+        [ "$ESTRICTO" = "true" ] && ARGS+=(--estricto)
+        echo "Revisando $RANGO"
+        node "$GITHUB_ACTION_PATH/bin/pulcro.js" "${ARGS[@]}"
