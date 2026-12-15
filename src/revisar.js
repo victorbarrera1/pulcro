@@ -1,7 +1,7 @@
 // Revisa un mensaje de commit completo y junta los problemas de todas las reglas.
 import { analizar, limpiarMensaje } from './analizar.js';
 import { ErrorConfiguracion, normalizar } from './configuracion.js';
-import { IDS_REGLAS, REGLAS } from './reglas.js';
+import { corregirEncabezado, IDS_REGLAS, REGLAS } from './reglas.js';
 
 const IGNORADOS = [
   /^Merge (branch|pull request|remote-tracking branch|tag|commit) /,
@@ -21,14 +21,15 @@ export function validarReglas(config) {
 
 /**
  * Revisa un mensaje. `config` puede venir sin normalizar.
- * Devuelve { mensaje, encabezado, ignorado, problemas, errores, advertencias }.
+ * Devuelve { mensaje, encabezado, ignorado, problemas, errores, advertencias, sugerencia }.
+ * `sugerencia` es el encabezado corregido cuando hay arreglos seguros, o null.
  */
 export function revisar(textoCrudo, config = normalizar()) {
   const opciones = config.ignorarRegex ? config : normalizar(config);
   validarReglas(opciones);
   const mensaje = limpiarMensaje(textoCrudo);
   const encabezado = mensaje.split('\n')[0];
-  const base = { mensaje, encabezado, problemas: [], errores: 0, advertencias: 0 };
+  const base = { mensaje, encabezado, problemas: [], errores: 0, advertencias: 0, sugerencia: null };
   if (mensaje === '') {
     return {
       ...base,
@@ -53,6 +54,8 @@ export function revisar(textoCrudo, config = normalizar()) {
   const soloMayuscula = problemas.some((p) => p.regla === 'tipo-minuscula')
     && opciones.tipos.includes(analizado.tipo?.toLowerCase());
   const finales = soloMayuscula ? problemas.filter((p) => p.regla !== 'tipo-valido') : problemas;
+  const activa = (id) => (opciones.reglas[id] ?? REGLAS.find((r) => r.id === id).nivel) !== 'apagada';
+  const sugerencia = finales.length ? corregirEncabezado(analizado, opciones, activa) : null;
   return {
     ...base,
     ignorado: false,
@@ -60,5 +63,6 @@ export function revisar(textoCrudo, config = normalizar()) {
     problemas: finales,
     errores: finales.filter((p) => p.nivel === 'error').length,
     advertencias: finales.filter((p) => p.nivel === 'advertencia').length,
+    sugerencia,
   };
 }
