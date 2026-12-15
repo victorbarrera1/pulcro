@@ -1,6 +1,6 @@
 {
   "name": "pulcro",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Revisa mensajes de commit en español: formato tipo(ámbito): descripción, verbos, tildes y un solo tema por commit.",
   "keywords": [
     "commit",
