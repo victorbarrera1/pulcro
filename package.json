@@ -37,6 +37,7 @@
     "node": ">=20"
   },
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "demo": "python3 scripts/demo-gif.py"
   }
 }
