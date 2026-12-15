@@ -1,0 +1,30 @@
+name: Reportar un error o falso positivo
+description: pulcro marcó algo que está bien, dejó pasar algo mal o se cayó.
+labels: [error]
+body:
+  - type: textarea
+    id: mensaje
+    attributes:
+      label: Mensaje de commit
+      description: El mensaje exacto que revisaste.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: salida
+    attributes:
+      label: Lo que dijo pulcro
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: Lo que esperabas
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versión
+      description: La salida de `npx pulcro --version` y de `node --version`.
