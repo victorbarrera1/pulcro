@@ -1,0 +1,42 @@
+{
+  "name": "pulcro",
+  "version": "0.0.0",
+  "description": "Revisa mensajes de commit en español: formato tipo(ámbito): descripción, verbos, tildes y un solo tema por commit.",
+  "keywords": [
+    "commit",
+    "commitlint",
+    "conventional-commits",
+    "git",
+    "hook",
+    "español",
+    "spanish",
+    "lint",
+    "changelog"
+  ],
+  "homepage": "https://github.com/victorbarrera1/pulcro#readme",
+  "bugs": "https://github.com/victorbarrera1/pulcro/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/victorbarrera1/pulcro.git"
+  },
+  "license": "MIT",
+  "author": "Víctor Barrera",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "bin": {
+    "pulcro": "bin/pulcro.js"
+  },
+  "files": [
+    "bin",
+    "src"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}
