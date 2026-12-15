@@ -1,0 +1,16 @@
+name: commits
+
+on:
+  pull_request:
+  push:
+    branches: [main, develop]
+
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      # El proyecto se revisa a sí mismo con su propia acción.
+      - uses: ./

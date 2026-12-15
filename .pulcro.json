@@ -1,0 +1,9 @@
+{
+  "ambitos": [
+    "analizador", "verbos", "reglas", "configuracion", "cli", "git", "hook", "accion",
+    "changelog", "ci", "readme", "demo", "deps", "github", "licencia", "contribuir", "release"
+  ],
+  "reglas": {
+    "ambito-obligatorio": "error"
+  }
+}
