@@ -1,0 +1,17 @@
+name: Proponer una idea
+description: Una regla nueva, un verbo que falta u otra mejora.
+labels: [mejora]
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: ¿Qué problema resuelve?
+    validations:
+      required: true
+  - type: textarea
+    id: propuesta
+    attributes:
+      label: ¿Cómo te lo imaginas?
+      description: Si es una regla, incluye un mensaje que debería fallar y uno que debería pasar.
+    validations:
+      required: true
