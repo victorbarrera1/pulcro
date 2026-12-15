@@ -374,3 +374,42 @@ export const REGLAS = [
 
 export const IDS_REGLAS = REGLAS.map((regla) => regla.id);
 
+/**
+ * Arma un encabezado corregido con los arreglos seguros de las reglas activas.
+ * Devuelve null si no hay nada que corregir o si el encabezado no se pudo analizar.
+ */
+export function corregirEncabezado(m, config, activa) {
+  if (!m.valido || m.descripcion.trim() === '') return null;
+  let tipo = m.tipo.toLowerCase();
+  if (!config.tipos.includes(tipo)) {
+    if (!activa('tipo-valido')) return null;
+    tipo = tipoParecido(tipo, config.tipos);
+    if (!tipo) return null;
+  }
+  let descripcion = m.descripcion.trim();
+  const palabra = primeraPalabra(descripcion);
+  const verbo = palabra && clasificar(palabra);
+  const modo = config.modoVerbal === 'infinitivo' ? 'infinitivo' : 'presente';
+  const permitidas = config.modoVerbal === 'cualquiera' ? ['presente', 'infinitivo'] : [config.modoVerbal];
+  if (verbo && activa('modo-verbal') && !['sustantivo', 'presente1', ...permitidas].includes(verbo.forma)) {
+    descripcion = reemplazarPrimera(descripcion, formaRecomendada(verbo.infinitivo, modo));
+  } else if (verbo && activa('empieza-con-verbo') && verbo.forma === 'sustantivo') {
+    const seguro = new RegExp(`^${palabra} (de|del) `, 'u').exec(descripcion);
+    if (seguro) {
+      const recomendada = formaRecomendada(verbo.infinitivo, modo);
+      descripcion = descripcion.replace(seguro[0], `${recomendada} ${seguro[1] === 'del' ? 'el ' : ''}`);
+    }
+  }
+  if (activa('descripcion-minuscula')) {
+    const primera = /^[\p{L}]+/u.exec(descripcion)?.[0];
+    if (primera && /^\p{Lu}\p{Ll}+$/u.test(primera)) descripcion = primera.toLowerCase() + descripcion.slice(primera.length);
+  }
+  if (activa('descripcion-punto-final')) descripcion = descripcion.replace(/([^.])\.$/u, '$1');
+  if (activa('tildes')) {
+    descripcion = descripcion.replace(/`[^`]*`|[\p{L}][\p{L}\p{N}_-]*/gu, (trozo) => (
+      trozo.startsWith('`') ? trozo : conTilde(trozo) ?? trozo
+    ));
+  }
+  const corregido = conDescripcion({ ...m, tipo }, descripcion);
+  return corregido === m.encabezado ? null : corregido;
+}
