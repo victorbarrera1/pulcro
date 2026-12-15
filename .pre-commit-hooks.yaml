@@ -1,0 +1,7 @@
+- id: pulcro
+  name: pulcro
+  description: Revisa que el mensaje de commit siga el formato tipo(ámbito) en español.
+  entry: pulcro
+  language: node
+  stages: [commit-msg]
+  always_run: true
