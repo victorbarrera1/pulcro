@@ -10,10 +10,10 @@ Revisa el formato `tipo(ámbito): descripción` de [Conventional Commits](https:
 ![demo de pulcro en la terminal](docs/demo.gif)
 
 ```bash
-npx pulcro -m "feat: agregado el login."
+npx github:victorbarrera1/pulcro -m "feat: agregado el login."
 ```
 
-Eso es todo: sin instalar nada más que Node.
+Eso es todo: sin instalar nada más que Node. `pulcro` todavía no está publicado en npm, así que por ahora se usa directo desde GitHub.
 
 > *English summary below.*
 
@@ -33,13 +33,13 @@ Eso es todo: sin instalar nada más que Node.
 **Hook de git** (revisa cada commit antes de que se guarde):
 
 ```bash
-npx pulcro instalar
+npx github:victorbarrera1/pulcro instalar
 ```
 
 **Como dependencia del proyecto**, para que todo el equipo use la misma versión:
 
 ```bash
-npm install --save-dev pulcro && npx pulcro instalar
+npm install --save-dev github:victorbarrera1/pulcro && npx pulcro instalar
 ```
 
 **Con [pre-commit](https://pre-commit.com)**:
@@ -151,7 +151,7 @@ Las ideas, los verbos que falten y los falsos positivos son bienvenidos: abre un
 
 ## English summary
 
-`pulcro` is a zero-dependency commit message linter for teams that write commits in Spanish. Besides the Conventional Commits format (`type(scope): description`), it checks Spanish grammar that generic linters miss: verb tense (present "agrega" instead of past participle "agregado" or preterite "agregué"), nouns used instead of verbs, two changes joined with "y" in one commit, missing accents, and vague messages. It proposes a corrected header, and ships as a CLI (`npx pulcro`), a git `commit-msg` hook, a pre-commit hook and a GitHub Action. MIT licensed.
+`pulcro` is a zero-dependency commit message linter for teams that write commits in Spanish. Besides the Conventional Commits format (`type(scope): description`), it checks Spanish grammar that generic linters miss: verb tense (present "agrega" instead of past participle "agregado" or preterite "agregué"), nouns used instead of verbs, two changes joined with "y" in one commit, missing accents, and vague messages. It proposes a corrected header, and ships as a CLI (`npx github:victorbarrera1/pulcro` until it is on npm), a git `commit-msg` hook, a pre-commit hook and a GitHub Action. MIT licensed.
 
 ## Licencia
 
